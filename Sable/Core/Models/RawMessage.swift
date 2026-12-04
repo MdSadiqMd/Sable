@@ -8,4 +8,5 @@ struct RawRow: Identifiable, Hashable {
     let note: String?
     let at: Date
     let seenCount: Int
+    var sender: String? = nil
 }

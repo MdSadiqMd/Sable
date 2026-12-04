@@ -9,6 +9,10 @@ struct AccountRow: Identifiable, Hashable {
     let balance: Int64?
     var disabled = false
     var hidden = false
+    /// When the bank last stated the balance (its latest SMS with one).
+    var balanceAt: Date?
+    /// Spent this month by the bank's balances but missing here (see Database.untracked).
+    var untracked: Int64 = 0
 
     /// Wallets and the Cash account have no number to show.
     var title: String { nickname ?? (Int(last4) == nil ? bank : "\(bank) ••\(last4)") }
